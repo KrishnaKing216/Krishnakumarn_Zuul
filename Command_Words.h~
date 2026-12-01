@@ -1,0 +1,19 @@
+#ifndef MEDIA_H
+#define MEDIA_H
+
+#include <vector>
+
+class CommandWords
+{
+ public:
+  CommandWords();
+  char* getName();
+  bool isCommand(char* aString);
+  void showAll();
+  void addCommandWord();
+  void removeCommandWord();
+ private:
+  static vect<char*> validCommands;
+};
+
+#endif

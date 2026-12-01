@@ -1,0 +1,40 @@
+#include "Command_Words.h"
+#include <vector>
+
+using namespace std;
+
+CommondWords::CommandWords()
+{
+  char* go = new char[3];
+  char* quit = new char[5];
+  char* help = new char[5];
+  char* get = new char[4];
+  char* use = new char[4];
+  char* drop = new char[5];
+  char* backpack = new char[9];
+  char* roomInfo = new char[9];
+  strcpy(go, "go");
+  strcpy(quit, "quit");
+  strcpy(help, "help");
+  strcpy(get, "get");
+  strcpy(use, "use");
+  strcpy(drop, "drop");
+  strcpy(backpack, "backpack");
+  strcpy(roomInfo, "roomInfo");
+  validCommands.push_back(go);
+  validCommands.push_back(quit);
+  validCommands.push_back(help);
+  validCommands.push_back(get);
+  validCommands.push_back(use);
+  validCommands.push_back(drop);
+  validCommands.push_back(backpack);
+  validCommands.push_back(roomInfo);
+  delete[] go;
+  delete[] quit;
+  delete[] help;
+  delete[] get;
+  delete[] use;
+  delete[] drop;
+  delete[] backpack;
+  delete[] roomInfo;
+}
