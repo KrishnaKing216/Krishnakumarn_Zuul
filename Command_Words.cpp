@@ -1,9 +1,10 @@
 #include "Command_Words.h"
 #include <vector>
+#include <iostream>
 
 using namespace std;
 
-CommondWords::CommandWords()
+CommandWords::CommandWords()
 {
   char* go = new char[3];
   char* quit = new char[5];
@@ -37,4 +38,33 @@ CommondWords::CommandWords()
   delete[] drop;
   delete[] backpack;
   delete[] roomInfo;
+}
+
+bool CommandWords::isCommand(char* aString)
+{
+  for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
+  {
+    if (strcmp((*it), aString) == 0)
+    {
+      return true;
+    }
+  }
+  return false;
+}
+
+void CommandWords::showAll()
+{
+  cout << "Your command words are:" << endl;
+  for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
+  {
+    cout << (**it) << endl;
+  }
+}
+
+CommandWords::~CommandWords()
+{
+  for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
+  {
+    delete (*it);
+  }
 }

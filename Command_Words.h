@@ -9,11 +9,11 @@ class CommandWords
 {
  public:
   CommandWords();
-  char* getName();
   bool isCommand(char* aString);
   void showAll();
-  void addCommandWord();
-  void removeCommandWord();
+  void addCommandWord(char* word);
+  void removeCommandWord(char* word);
+  ~CommandWords();
  private:
   static vector<char*> validCommands;
 };
