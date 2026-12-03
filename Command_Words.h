@@ -11,6 +11,7 @@ class CommandWords
   CommandWords();
   bool isCommand(char* aString);
   void showAll();
+  //vector<char*>* getValidCommands();
   void addCommandWord(char* word);
   void removeCommandWord(char* word);
   ~CommandWords();

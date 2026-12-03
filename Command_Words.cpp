@@ -30,14 +30,6 @@ CommandWords::CommandWords()
   validCommands.push_back(drop);
   validCommands.push_back(backpack);
   validCommands.push_back(roomInfo);
-  delete[] go;
-  delete[] quit;
-  delete[] help;
-  delete[] get;
-  delete[] use;
-  delete[] drop;
-  delete[] backpack;
-  delete[] roomInfo;
 }
 
 bool CommandWords::isCommand(char* aString)
@@ -57,7 +49,27 @@ void CommandWords::showAll()
   cout << "Your command words are:" << endl;
   for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
   {
-    cout << (**it) << endl;
+    cout << (*it) << endl;
+  }
+}
+
+//vector<char*>* CommandWords::getValidCommands(){}
+
+void CommandWords::addCommand(char* word)
+{
+  validCommands.push_back(word);
+}
+
+void CommandWords::removeCommand(char* word)
+{
+  for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
+  {
+    if (strcmp(word, *it) == 0)
+    {
+      delete[] (*it);
+      validCommands.erase(it);
+      return;
+    }
   }
 }
 
