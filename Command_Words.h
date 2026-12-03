@@ -12,11 +12,11 @@ class CommandWords
   bool isCommand(char* aString);
   void showAll();
   //vector<char*>* getValidCommands();
-  void addCommandWord(char* word);
-  void removeCommandWord(char* word);
+  void addCommandWord(const char* word);
+  void removeCommandWord(const char* word);
   ~CommandWords();
  private:
-  static vector<char*> validCommands;
+  static vector<const char*> validCommands;
 };
 
 #endif

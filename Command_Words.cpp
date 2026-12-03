@@ -1,19 +1,24 @@
 #include "Command_Words.h"
 #include <vector>
 #include <iostream>
+#include <functional>
 
 using namespace std;
 
 CommandWords::CommandWords()
 {
-  char* go = new char[3];
-  char* quit = new char[5];
-  char* help = new char[5];
-  char* get = new char[4];
-  char* use = new char[4];
-  char* drop = new char[5];
-  char* backpack = new char[9];
-  char* roomInfo = new char[9];
+  //map<const char*, function> myMap = {{"hi", function}}
+  //const char[5] myThing = "hi";
+  //char[5] myThing2 = "hi";
+  const char go[3] = "go";
+  const char quit[5] = "quit";
+  const char help[5] = "help";
+  const char get[4] = "get";
+  const char use[4] = "use";
+  const char drop[5] = "drop";
+  const char backpack[9] = "backpack";
+  const char roomInfo[9] = "roomInfo";
+  /*
   strcpy(go, "go");
   strcpy(quit, "quit");
   strcpy(help, "help");
@@ -22,6 +27,7 @@ CommandWords::CommandWords()
   strcpy(drop, "drop");
   strcpy(backpack, "backpack");
   strcpy(roomInfo, "roomInfo");
+  */
   validCommands.push_back(go);
   validCommands.push_back(quit);
   validCommands.push_back(help);
@@ -53,14 +59,17 @@ void CommandWords::showAll()
   }
 }
 
-//vector<char*>* CommandWords::getValidCommands(){}
+vector<char*> CommandWords::getValidCommands()
+{
+  return validCommands;
+}
 
-void CommandWords::addCommand(char* word)
+void CommandWords::addCommand(const char* word)
 {
   validCommands.push_back(word);
 }
 
-void CommandWords::removeCommand(char* word)
+void CommandWords::removeCommand(const char* word)
 {
   for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
   {
