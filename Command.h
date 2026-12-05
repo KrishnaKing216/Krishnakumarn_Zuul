@@ -9,6 +9,7 @@ class Command
   char* getSecondWord();
   bool isUnknown();
   bool hasSecondWord();
+  ~Command();
  private:
   char* commandWord;
   char* secondWord;

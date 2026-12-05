@@ -9,22 +9,28 @@ Command::Command(char* first, char* second)
   secondWord = second;
 }
 
-char* getCommandWord()
+char* Command::getCommandWord()
 {
   return commandWord;
 }
 
-char* getSecondWord()
+char* Command::getSecondWord()
 {
   return secondWord;
 }
 
-bool isUnknown()
+bool Command::isUnknown()
 {
   return (commandWord == NULL);
 }
 
-bool hasSecondWord()
+bool Command::hasSecondWord()
 {
-  return (secondWord == NULL);
+  return (secondWord != NULL);
+}
+
+Command::~Command()
+{
+  delete[] commandWord;
+  delete[] secondWord;
 }

@@ -10,9 +10,8 @@ class Parser
 {
  public:
   Parser();
-  Command getCommand(char* aString);
+  Command* getCommand();
   void showCommands();
-  //vector<char*>* getValidCommands();
  private:
   CommandWords commands;
 };
