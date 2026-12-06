@@ -9,12 +9,12 @@ Command::Command(char* first, char* second)
   secondWord = second;
 }
 
-char* Command::getCommandWord()
+const char* Command::getCommandWord()
 {
   return commandWord;
 }
 
-char* Command::getSecondWord()
+const char* Command::getSecondWord()
 {
   return secondWord;
 }

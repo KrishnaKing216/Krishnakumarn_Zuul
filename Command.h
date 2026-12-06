@@ -5,14 +5,14 @@ class Command
 {
  public:
   Command(char* first, char* second);
-  char* getCommandWord();
-  char* getSecondWord();
+  const char* getCommandWord();
+  const char* getSecondWord();
   bool isUnknown();
   bool hasSecondWord();
   ~Command();
  private:
-  char* commandWord;
-  char* secondWord;
+  const char* commandWord;
+  const char* secondWord;
 };
 
 #endif

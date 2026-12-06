@@ -49,7 +49,7 @@ void CommandWords::showAll()
   }
 }
 
-vector<const char*>* CommandWords::getValidCommands()
+const vector<const char*>* CommandWords::getValidCommands()
 {
   return &validCommands;
 }
