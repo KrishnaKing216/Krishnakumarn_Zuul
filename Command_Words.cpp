@@ -25,7 +25,7 @@ CommandWords::CommandWords()
   }
 }
 
-bool CommandWords::isCommand(char* aString)
+bool CommandWords::isCommand(const char* aString)
 {
   if (aString != NULL)
   {

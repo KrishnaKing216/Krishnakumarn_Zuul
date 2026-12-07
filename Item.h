@@ -7,11 +7,11 @@ class Item
 {
  public:
   Item(const char* nameStr, const char* shortDescription, Room* useRoom, const char* actionStr, Item* reaction=NULL);
-  const char* getName();
-  const char* getDescription();
-  const Room* getUse();
-  const char* getAction();
-  const Item* getReactionItem();
+  const char* getName() const;
+  const char* getDescription() const;
+  const Room* getUse() const;
+  const char* getAction() const;
+  const Item* getReactionItem() const;
   ~Item();
  private:
   char* name;

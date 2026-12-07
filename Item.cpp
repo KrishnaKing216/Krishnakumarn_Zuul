@@ -1,42 +1,43 @@
+#include "Item.h"
 #include <cstring>
 
 Item::Item(const char* nameStr, const char* shortDescription, Room* useRoom, const char* actionStr, Item* reaction)
 {
-  name = new char[strlen(namestr)+1];
+  name = new char[strlen(nameStr)+1];
   strcpy(name, nameStr);
   description = new char[strlen(nameStr)+strlen(shortDescription)+3];
-  strcat(elongatedDescription, nameStr);
-  strcat(elongatedDescription, ": ");
-  strcat(elongatedDescription, description);
+  strcpy(description, nameStr);
+  strcat(description, ": ");
+  strcat(description, shortDescription);
   use = useRoom;
   action = new char[strlen(actionStr)+1];
   strcpy(action, actionStr);
-  reactionItem = reaction
+  reactionItem = reaction;
 }
 
-const char* Item::getName()
+const char* Item::getName() const
 {
-  return (const char*)name;
+  return name;
 }
 
-const char* Item::getDescription()
+const char* Item::getDescription() const
 {
-  return (const char*)description;
+  return description;
 }
 
-const Room* Item::getUse()
+const Room* Item::getUse() const
 {
-  return (const Room*)use;
+  return use;
 }
 
-const char* Item::getAction()
+const char* Item::getAction() const
 {
-  return (const char*)action;
+  return action;
 }
 
-const Item* Item::getReactionItem()
+const Item* Item::getReactionItem() const
 {
-  return (const Item*)reactionItem;
+  return reactionItem;
 }
 
 Item::~Item()

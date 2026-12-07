@@ -4,7 +4,7 @@
 #include <cctype>
 #include <vector>
 
-static bool spaceInInput(char* inputLine)
+bool Parser::spaceInInput(char* inputLine)
 {
   for (int i = 0; i < strlen(inputLine); i++)
   {
@@ -16,7 +16,7 @@ static bool spaceInInput(char* inputLine)
   return false;
 }
 
-static vector<int> indexOfSpaces(char* inputLine)
+vector<int> Parser::indexOfSpaces(char* inputLine)
 {
   vector<int> indexArr;
   for (int i = 0; i < (strlen(inputLine)+1); i++)
@@ -30,7 +30,7 @@ static vector<int> indexOfSpaces(char* inputLine)
   return indexArr;
 }
 
-static void split(vector<char*> &vect, char* input)
+void Parser::split(vector<char*> &vect, char* input)
 {
   if (input[0] == '\0')
   {

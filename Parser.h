@@ -13,6 +13,9 @@ class Parser
   Command* getCommand();
   void showCommands();
  private:
+  static bool spaceInInput(char* inputLine);
+  static vector<int> indexOfSpaces(char*inputLine);
+  static void split(vector<char*> &vect, char* input);
   CommandWords commands;
 };
 
