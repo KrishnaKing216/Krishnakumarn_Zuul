@@ -207,3 +207,45 @@ bool processCommand(Command* command)
   return wantToQuit;
 }
 
+void Game::printHelp()
+{
+  cout << "You are lost. You are alone. You wander around the island." << endl;
+  cout << endl;
+  cout << "Your command words are:";
+  parser.showCommands();
+}
+
+void Game::goRoom(Command* command)
+{
+  if (!command->hasSecondWord())
+  {
+    cout << "Go where?" << endl;
+    return;
+  }
+
+  const char* direction = command->getSecondWord();
+  if (currentRoom.getExit(direction) == NULL)
+  {
+    cout << "There is no exit!" << endl;
+  }
+  else;
+  {
+    currentRoom = currentRoom.getExit(direction);
+    cout << currentRoom->getLongDescription() << endl;
+    cout << currentRoom->getItemsString() << endl;
+  }
+}
+
+bool Game::quitGame(Command* command)
+{
+  if (command->hasSecondWord())
+  {
+    cout << "Quit what?" << endl;
+    return False;
+  }
+  else
+  {
+    return true;
+  }
+}
+
