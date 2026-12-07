@@ -305,9 +305,10 @@ bool Game::useItem(Command* command)
 	  currentRoom->doItemAction((*it), sandCastle);
 	  backpack.erase(it);
 	  commandWords.removeCommandWord(item);
-	  break;
+	  it = backpack.end()-1;
 	}
       }
     }
   }
 }
+
