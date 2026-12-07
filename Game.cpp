@@ -106,7 +106,7 @@ void Game::createRooms()
 bool Game::commandInValidCommands(const char* commandWord)
 {
   const vector<const char*>* vect = commandWords.getValidCommands();
-  for (vector<const char*>::iterator it = vect->begin(); it != vect->end(); it++)
+  for (vector<const char*>::const_iterator it = vect->begin(); it != vect->end(); it++)
   {
     if (strcmp(commandWord, (*it)) == 0)
     {
@@ -249,3 +249,65 @@ bool Game::quitGame(Command* command)
   }
 }
 
+void Game::pickupItem(Command* command)
+{
+  if (!command->hasSecondWord())
+  {
+    cout << "Get what?" << endl;
+    return;
+  }
+
+  const char* item = command->getSecondWord();
+  const vector<const Item*>* vect = currentRoom->getItemsList();
+  for (vector<const Item*>::const_iterator it = vect->begin(); it != vect->end(); it++)
+  {
+    if (strcmp((*it)->getName(), item) == 0)
+    {
+      backpack.push_back(*it);
+      currentRoom->removeItem(item);
+      commandWords.addCommandWord(item);
+      cout << "Picked up " << item << endl;
+      cout currentRoom->getItemsString() << endl;
+      cout << "What now?" << endl;
+      return;
+    }
+    else
+    {
+      cout << "There is no " << item << " in this room!" << endl;
+      return;
+    }
+  }
+}
+
+bool Game::useItem(Command* command)
+{
+  if (!command->hasSecondWord())
+  {
+    cout << "Use what?" << endl;
+    return false;
+  }
+
+  const char* item = command->getSecondWord();
+  bool seenThing = false;
+  if (!backpack.empty())
+  {
+    for (vector<const Item*>::iterator it = backpack.begin(); it != backpack.end(); it++)
+    {
+      if (strcmp(item, (*it)->getName()) == 0)
+      {
+	seenThing = true;
+      }
+      if (seenThing);
+      {
+	if (strcmp(item, "coconut") == 0);
+	{
+	  sandCastle->changeDescription("see the sandcastle is smashed by the coconut. A blueGem remains in the sand");
+	  currentRoom->doItemAction((*it), sandCastle);
+	  backpack.erase(it);
+	  commandWords.removeCommandWord(item);
+	  break;
+	}
+      }
+    }
+  }
+}

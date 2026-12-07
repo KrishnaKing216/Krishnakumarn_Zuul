@@ -26,17 +26,17 @@ class Game
 
   
   //Private Class Methods
-  static void createRooms();
-  static void printWelcome();
-  static bool processCommand(Command* command);
-  static void printHelp();
-  static void goRoom(Command* command);
-  static bool quitGame(Command* command);
-  static void pickupItem(Command* command);
-  static bool useItem(Command* command);
-  static void dropItem(Command* command);
-  static void getBackpack();
-  static bool commandInValidCommands(const char* commandWord);
+  void createRooms();
+  void printWelcome();
+  bool processCommand(Command* command);
+  void printHelp();
+  void goRoom(Command* command);
+  bool quitGame(Command* command);
+  void pickupItem(Command* command);
+  bool useItem(Command* command);
+  void dropItem(Command* command);
+  void getBackpack();
+  bool commandInValidCommands(const char* commandWord);
 
   //Rooms
   Room* beach;

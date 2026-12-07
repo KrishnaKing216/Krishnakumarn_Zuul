@@ -1,11 +1,13 @@
 #ifndef ROOM_H
 #define ROOM_H
 
-#include "Item.h"
+//#include "Item.h"
 #include <vector>
 #include <map>
 
 using namespace std;
+
+class Item;
 
 class Room
 {

@@ -1,7 +1,9 @@
 #ifndef ITEM_H
 #define ITEM_H
 
-#include "Room.h"
+//#include "Room.h"
+
+class Room;
 
 class Item
 {
