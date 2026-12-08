@@ -1,7 +1,7 @@
 #ifndef ROOM_H
 #define ROOM_H
 
-//#include "Item.h"
+#include <cstring>
 #include <vector>
 #include <map>
 

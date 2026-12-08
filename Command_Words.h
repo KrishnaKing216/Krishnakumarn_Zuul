@@ -9,7 +9,7 @@ class CommandWords
 {
  public:
   CommandWords();
-  bool isCommand(char* aString);
+  bool isCommand(const char* aString);
   void showAll();
   const vector<const char*>* getValidCommands();
   void addCommandWord(const char* word);

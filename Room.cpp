@@ -1,5 +1,6 @@
 #include "Room.h"
-#include <cstring>
+#include "Item.h"
+//#include <cstring>
 #include <iostream>
 
 Room::Room(const char* descriptionStr)
@@ -113,11 +114,8 @@ Room* Room::getExit(const char* direction)
     {
       return it->second;
     }
-    else
-    {
-      return NULL;
-    }
   }
+  return NULL;
 }
 
 const vector<const Item*>* Room::getItemList()

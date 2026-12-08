@@ -12,6 +12,7 @@ class Game
  public:
   Game();
   void play();
+  ~Game();
  private:
   //Class Variables
   static Parser parser;

@@ -113,6 +113,7 @@ bool Game::commandInValidCommands(const char* commandWord)
       return true;
     }
   }
+  return false;
 }
 
 Game::Game()
@@ -131,8 +132,9 @@ void Game::play()
   {
     Command* command = parser.getCommand();
     finished = processCommand(command);
+    delete command;
   }
-  cout << "Thank you for playing. Goodbye.";
+  cout << "Thank you for playing. Goodbye." << endl;
 }
 
 void Game::printWelcome()
@@ -143,22 +145,22 @@ void Game::printWelcome()
   cout << "Use the items on the island to help you escape." << endl;
   cout << "Type 'help' if you need help." << endl;
   cout << endl;
-  cout << currentRoom->getLongDescription();
-  cout << currentRoom->getItemsString();
+  cout << currentRoom->getLongDescription() << endl;
+  cout << currentRoom->getItemsString() << endl;
 }
 
-bool processCommand(Command* command)
+bool Game::processCommand(Command* command)
 {
   bool wantToQuit = false;
 
-  if (command.isUnknown())
+  if (command->isUnknown())
   {
     cout << "I don't know what you mean..." << endl;
     return false;
   }
 
-  char commandWord[strlen(command.getCommandWord())];
-  strcpy(commandWord, command.getCommandWord());
+  const char* commandWord = command->getCommandWord();
+  //strcpy(commandWord, command->getCommandWord());
   if (strcmp(commandWord, "help") == 0)
   {
     printHelp();
@@ -188,7 +190,7 @@ bool processCommand(Command* command)
   {
     dropItem(command);
   }
-  else if (strcmp(commandWord, "helpquit") == 0)
+  else if (strcmp(commandWord, "quit") == 0)
   {
     wantToQuit = quitGame(command);
   }
@@ -211,7 +213,7 @@ void Game::printHelp()
 {
   cout << "You are lost. You are alone. You wander around the island." << endl;
   cout << endl;
-  cout << "Your command words are:";
+  //cout << "Your command words are:";
   parser.showCommands();
 }
 
@@ -224,11 +226,11 @@ void Game::goRoom(Command* command)
   }
 
   const char* direction = command->getSecondWord();
-  if (currentRoom.getExit(direction) == NULL)
+  if (currentRoom->getExit(direction) == NULL)
   {
     cout << "There is no exit!" << endl;
   }
-  else;
+  else
   {
     currentRoom = currentRoom.getExit(direction);
     cout << currentRoom->getLongDescription() << endl;
@@ -241,7 +243,7 @@ bool Game::quitGame(Command* command)
   if (command->hasSecondWord())
   {
     cout << "Quit what?" << endl;
-    return False;
+    return false;
   }
   else
   {
@@ -257,25 +259,26 @@ void Game::pickupItem(Command* command)
     return;
   }
 
+  bool seenThing = false;
   const char* item = command->getSecondWord();
-  const vector<const Item*>* vect = currentRoom->getItemsList();
+  const vector<const Item*>* vect = currentRoom->getItemList();
   for (vector<const Item*>::const_iterator it = vect->begin(); it != vect->end(); it++)
   {
     if (strcmp((*it)->getName(), item) == 0)
     {
       backpack.push_back(*it);
+      commandWords.addCommandWord((*it)->getName());
       currentRoom->removeItem(item);
-      commandWords.addCommandWord(item);
       cout << "Picked up " << item << endl;
-      cout currentRoom->getItemsString() << endl;
+      cout << currentRoom->getItemsString() << endl;
       cout << "What now?" << endl;
+      seenThing = true;
       return;
     }
-    else
-    {
-      cout << "There is no " << item << " in this room!" << endl;
-      return;
-    }
+  }
+  if (!seenThing);
+  {
+    cout << "There is no " << item << " in this room!" << endl;
   }
 }
 
@@ -305,10 +308,87 @@ bool Game::useItem(Command* command)
 	  currentRoom->doItemAction((*it), sandCastle);
 	  backpack.erase(it);
 	  commandWords.removeCommandWord(item);
-	  it = backpack.end()-1;
+	  it = backpack.end() - 1;
 	}
+	else if ((*it)->getUse() == currentRoom)
+	{
+	  if (strcmp((*it)->getName(), "torch") != 0)
+	  {
+	    currentRoom->doItemAction((*it), currentRoom);
+	    backpack.erase(it);
+	    commandWords.removeCommandWord(item);
+	  }
+	  if (strcmp((*it)->getName(), "greenGem") == 0)
+	  {
+	    used_greenGem = true;
+	  }
+	  else if (strcmp((*it)->getName(), "blueGem") == 0)
+	  {
+	    used_blueGem = true;
+	  }
+	  if (strcmp((*it)->getName(), "purpleGem") == 0)
+	  {
+	    used_purpleGem = true;
+	  }
+	  if (strcmp((*it)->getName(), "dryWood") == 0)
+	  {
+	    used_dryWood = true;
+	  }
+	  if (strcmp((*it)->getName(), "straw") == 0)
+	  {
+	    used_straw = true;
+	  }
+	  if (strcmp((*it)->getName(), "torch") == 0)
+	  {
+	    used_torch = true;
+	  }
+	  it = backpack.end() - 1;
+	}
+	else if ((*it)->getUse() != currentRoom)
+	{
+	  cout << item << " has no use here!" << endl;
+	  it = backpack.end() - 1;
+	}
+      }
+      else if (!seenThing);
+      {
+	cout << "You don't have this item!" << endl;
       }
     }
   }
+  else
+  {
+    cout << "No items in backpack!" << endl;
+  }
+
+  if (used_greenGem && used_blueGem && used_purpleGem)
+  {
+    gemSlots->setItem(torch);
+    cout << "The rock rumbled and out of the top sprung a torch" << endl;
+    used_greenGem = false;
+    used_blueGem = false;
+    used_purpleGem = false;
+  }
+
+  if (used_dryWood && used_straw && used_torch)
+  {
+    currentRoom->doItemAction(torch, currentRoom);
+    commandWords.removeCommandWord("torch");
+    for (vector<const Item*>::iterator it = backpack.begin(); it != backpack.end(); it++)
+    {
+      if ((*it) == torch)
+      {
+	backpack.erase(it);
+	return true;
+      }
+    }
+  }
+  else if(!used_dryWood || !used_straw)
+  {
+    cout << "Not enough kindling!" << endl;
+    used_torch = false;
+  }
+
+  return false;
 }
 
