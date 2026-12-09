@@ -1,11 +1,15 @@
+/*Game Class - This class is the main class of the Zuul game. Zuul is a very simple, text based adventure game.  Users can walk around some scenery.
+
+To play this game, create an instance of this class and call the "play" method.
+
+This main class creates and initialises all the others: it creates all rooms, creates the parser and starts the game.  It also evaluates and executes the commands that the parser returns.*/
+
 #ifndef GAME_H
 #define GAME_H
 
 #include "Room.h"
 #include "Item.h"
 #include "Parser.h"
-#include "Command.h"
-#include <vector>
 
 class Game
 {
@@ -15,15 +19,15 @@ class Game
   ~Game();
  private:
   //Class Variables
-  static Parser parser;
-  static CommandWords commandWords;
-  static vector<const Item*> backpack;
-  static bool used_greenGem;
-  static bool used_blueGem;
-  static bool used_purpleGem;
-  static bool used_dryWood;
-  static bool used_straw;
-  static bool used_torch;
+  Parser parser;
+  CommandWords commandWords;
+  vector<const Item*> backpack;
+  bool used_greenGem;
+  bool used_blueGem;
+  bool used_purpleGem;
+  bool used_dryWood;
+  bool used_straw;
+  bool used_torch;
 
   
   //Private Class Methods

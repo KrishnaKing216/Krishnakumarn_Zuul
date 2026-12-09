@@ -1,18 +1,6 @@
 #include "Game.h"
-#include <vector>
 #include <iostream>
 #include <cstring>
-
-Parser Game::parser = Parser();
-CommandWords Game::commandWords = CommandWords();
-vector<const Item*> Game::backpack;
-bool Game::used_greenGem = false;
-bool Game::used_blueGem = false;
-bool Game::used_purpleGem = false;
-bool Game::used_dryWood = false;
-bool Game::used_straw = false;
-bool Game::used_torch = false;
-
 
 void Game::createRooms()
 {
@@ -103,7 +91,7 @@ void Game::createRooms()
   currentRoom = beach; //start game at beach
 }
 
-bool Game::commandInValidCommands(const char* commandWord)
+bool Game::commandInValidCommands(const char* commandWord) // boolean to check if a given command word is a valid command. Used when command word is the name of an item to return its info to the player
 {
   const vector<const char*>* vect = commandWords.getValidCommands();
   for (vector<const char*>::const_iterator it = vect->begin(); it != vect->end(); it++)
@@ -116,12 +104,21 @@ bool Game::commandInValidCommands(const char* commandWord)
   return false;
 }
 
-Game::Game()
+Game::Game() //constructor initializing rooms, items, and additional helper variables such as inventory, parser, list of command words, and bools to check win conditions
 {
   createRooms();
+  Parser parser;
+  CommandWords commandWords;
+  vector<const Item*> backpack;
+  bool used_greenGem = false;
+  bool used_blueGem = false;
+  bool used_purpleGem = false;
+  bool used_dryWood = false;
+  bool used_straw = false;
+  bool used_torch = false;
 }
 
-void Game::play()
+void Game::play() //Main play routine.  Loops until end of play.
 {
   printWelcome();
 
@@ -137,7 +134,7 @@ void Game::play()
   cout << "Thank you for playing. Goodbye." << endl;
 }
 
-void Game::printWelcome()
+void Game::printWelcome() //Print out the opening message for the player.
 {
   cout << endl;
   cout << "Welcome to Amazing Escape Island!" << endl;
@@ -149,7 +146,7 @@ void Game::printWelcome()
   cout << currentRoom->getItemsString() << endl;
 }
 
-bool Game::processCommand(Command* command)
+bool Game::processCommand(Command* command) //Given a command, process (that is: execute) the command. If this command ends the game, true is returned, otherwise false is returned.
 {
   bool wantToQuit = false;
 
@@ -160,7 +157,6 @@ bool Game::processCommand(Command* command)
   }
 
   const char* commandWord = command->getCommandWord();
-  //strcpy(commandWord, command->getCommandWord());
   if (strcmp(commandWord, "help") == 0)
   {
     printHelp();
@@ -209,7 +205,9 @@ bool Game::processCommand(Command* command)
   return wantToQuit;
 }
 
-void Game::printHelp()
+//implementations of user commands:
+
+void Game::printHelp() //Print out some help information. Here we print some stupid, cryptic message and a list of the command words.
 {
   cout << "You are lost. You are alone. You wander around the island." << endl;
   cout << endl;
@@ -217,28 +215,29 @@ void Game::printHelp()
   parser.showCommands();
 }
 
-void Game::goRoom(Command* command)
+void Game::goRoom(Command* command) //Try to go to one direction. If there is an exit, enter the new room, otherwise print an error message.
 {
   if (!command->hasSecondWord())
   {
-    cout << "Go where?" << endl;
+    cout << "Go where?" << endl; //if there is no second word, we don't know where to go...
     return;
   }
 
-  const char* direction = command->getSecondWord();
-  if (currentRoom->getExit(direction) == NULL)
+  const char* direction = command->getSecondWord(); //gets direction word from command object
+  Room* next = currentRoom->getExit(direction); //gets the corresponding exit of the direction. Returns NULL if there is no exit in that direction
+  if (next == NULL)
   {
     cout << "There is no exit!" << endl;
   }
   else
   {
-    currentRoom = currentRoom.getExit(direction);
+    currentRoom = next;
     cout << currentRoom->getLongDescription() << endl;
     cout << currentRoom->getItemsString() << endl;
   }
 }
 
-bool Game::quitGame(Command* command)
+bool Game::quitGame(Command* command) //"Quit" was entered. Check the rest of the command to see whether we really quit the game. Return true, if this command quits the game, false otherwise.
 {
   if (command->hasSecondWord())
   {
@@ -247,11 +246,11 @@ bool Game::quitGame(Command* command)
   }
   else
   {
-    return true;
+    return true; //signal that we want to quit
   }
 }
 
-void Game::pickupItem(Command* command)
+void Game::pickupItem(Command* command) //method to pick up an item using the 'get' command
 {
   if (!command->hasSecondWord())
   {
@@ -259,10 +258,9 @@ void Game::pickupItem(Command* command)
     return;
   }
 
-  bool seenThing = false;
   const char* item = command->getSecondWord();
-  const vector<const Item*>* vect = currentRoom->getItemList();
-  for (vector<const Item*>::const_iterator it = vect->begin(); it != vect->end(); it++)
+  const vector<const Item*>* vect = currentRoom->getItemList(); //storing the list of items of the room to iterate through
+  for (vector<const Item*>::const_iterator it = vect->begin(); it != vect->end(); it++) //goes through all the items in the current room inventory. If the item in question is in the room (cross-referenced using getName and strcmp), it adds it to the backpack along with the capability of using the item's name as a command word to get its info
   {
     if (strcmp((*it)->getName(), item) == 0)
     {
@@ -272,14 +270,10 @@ void Game::pickupItem(Command* command)
       cout << "Picked up " << item << endl;
       cout << currentRoom->getItemsString() << endl;
       cout << "What now?" << endl;
-      seenThing = true;
       return;
     }
   }
-  if (!seenThing);
-  {
-    cout << "There is no " << item << " in this room!" << endl;
-  }
+  cout << "There is no " << item << " in this room!" << endl;
 }
 
 bool Game::useItem(Command* command)
@@ -290,78 +284,79 @@ bool Game::useItem(Command* command)
     return false;
   }
 
-  const char* item = command->getSecondWord();
-  bool seenThing = false;
-  if (!backpack.empty())
+  const char* item = command->getSecondWord(); //storing the item we want to use in a variable using getter methods
+  if (backpack.empty())
   {
+    cout << "No items in backpack!" << endl; //if there are no items, we can't use anything
+  }
+  else
+  {
+    vector<const Item*>::iterator found = backpack.end(); //default to the end of the vector so that we can use it to make comparisons later if we donm't have the item in question. We work with saved iterators in this function to avoid segmentation faults if we have to .erase something from the backpack and breaking a loop without using 'break', which we would if everything was in one loop
     for (vector<const Item*>::iterator it = backpack.begin(); it != backpack.end(); it++)
     {
       if (strcmp(item, (*it)->getName()) == 0)
       {
-	seenThing = true;
+        found = it;
       }
-      if (seenThing);
+    }
+
+    if (found == backpack.end()) //this runs if we never find the item in our inventory
+    {
+      cout << "You don't have this item!" << endl;
+    }
+    else
+    {
+      const Item* thing = *found; //store the item
+      const char* name = thing->getName();   // item-owned, stays valid after erase
+
+      if (strcmp(name, "coconut") == 0 && thing->getUse() == currentRoom) //special condition for the coconut item because it has to set its reaction item in a room different than the one coconut was used in
       {
-	if (strcmp(item, "coconut") == 0);
+        sandCastle->changeDescription("see the sandcastle is smashed by the coconut. A blueGem remains in the sand");
+        currentRoom->doItemAction(thing, sandCastle);
+        backpack.erase(found);
+        commandWords.removeCommandWord(name);
+      }
+      else if (thing->getUse() == currentRoom) //#prints the item's action attribute, and removes access from the player through the inventory and the command word bank
+      {
+        if (strcmp(name, "torch") != 0)
+        {
+          currentRoom->doItemAction(thing, currentRoom);
+          backpack.erase(found);
+          commandWords.removeCommandWord(name);
+        }
+        if (strcmp(name, "greenGem") == 0) //the following 3 conditions turn these bools true for the special use case
 	{
-	  sandCastle->changeDescription("see the sandcastle is smashed by the coconut. A blueGem remains in the sand");
-	  currentRoom->doItemAction((*it), sandCastle);
-	  backpack.erase(it);
-	  commandWords.removeCommandWord(item);
-	  it = backpack.end() - 1;
+	  used_greenGem = true;
 	}
-	else if ((*it)->getUse() == currentRoom)
+        else if (strcmp(name, "blueGem") == 0)
 	{
-	  if (strcmp((*it)->getName(), "torch") != 0)
-	  {
-	    currentRoom->doItemAction((*it), currentRoom);
-	    backpack.erase(it);
-	    commandWords.removeCommandWord(item);
-	  }
-	  if (strcmp((*it)->getName(), "greenGem") == 0)
-	  {
-	    used_greenGem = true;
-	  }
-	  else if (strcmp((*it)->getName(), "blueGem") == 0)
-	  {
-	    used_blueGem = true;
-	  }
-	  if (strcmp((*it)->getName(), "purpleGem") == 0)
-	  {
-	    used_purpleGem = true;
-	  }
-	  if (strcmp((*it)->getName(), "dryWood") == 0)
-	  {
-	    used_dryWood = true;
-	  }
-	  if (strcmp((*it)->getName(), "straw") == 0)
-	  {
-	    used_straw = true;
-	  }
-	  if (strcmp((*it)->getName(), "torch") == 0)
-	  {
-	    used_torch = true;
-	  }
-	  it = backpack.end() - 1;
+	  used_blueGem = true;
 	}
-	else if ((*it)->getUse() != currentRoom)
+        else if (strcmp(name, "purpleGem") == 0)
 	{
-	  cout << item << " has no use here!" << endl;
-	  it = backpack.end() - 1;
+	  used_purpleGem = true;
+	}
+        else if (strcmp(name, "dryWood") == 0) //the following 3 conditions turn these bools true for the win condition
+	{
+	  used_dryWood = true;
+	}
+        else if (strcmp(name, "straw") == 0)
+	{
+	  used_straw = true;
+	}
+        else if (strcmp(name, "torch") == 0)
+	{
+	  used_torch = true;
 	}
       }
-      else if (!seenThing);
+      else //user error
       {
-	cout << "You don't have this item!" << endl;
+        cout << name << " has no use here!" << endl;
       }
     }
   }
-  else
-  {
-    cout << "No items in backpack!" << endl;
-  }
 
-  if (used_greenGem && used_blueGem && used_purpleGem)
+  if (used_greenGem && used_blueGem && used_purpleGem) //special use case for the user to collect the torch
   {
     gemSlots->setItem(torch);
     cout << "The rock rumbled and out of the top sprung a torch" << endl;
@@ -370,25 +365,99 @@ bool Game::useItem(Command* command)
     used_purpleGem = false;
   }
 
-  if (used_dryWood && used_straw && used_torch)
+  if (used_dryWood && used_straw && used_torch) //win condition and player error if win condition is not met
   {
     currentRoom->doItemAction(torch, currentRoom);
     commandWords.removeCommandWord("torch");
+
+    vector<const Item*>::iterator torchSlot = backpack.end(); //same logic as searching through the backpack for another item. We want to avoid seg faults when we use eraseand using break
     for (vector<const Item*>::iterator it = backpack.begin(); it != backpack.end(); it++)
     {
-      if ((*it) == torch)
+      if (*it == torch)
       {
-	backpack.erase(it);
-	return true;
+        torchSlot = it;
       }
     }
+    if (torchSlot != backpack.end()) //avoiding an error if we .erase() on an empty vector
+    {
+      backpack.erase(torchSlot);
+    }
+    return true;
   }
-  else if(!used_dryWood || !used_straw)
+  else if ((!used_dryWood || !used_straw) && used_torch)
   {
     cout << "Not enough kindling!" << endl;
     used_torch = false;
   }
-
-  return false;
+  return false; //allows wantToQuit to be false and the game to continue running until the win condition is met
 }
 
+void Game::dropItem(Command* command) //method to drop items in the player inventory
+{
+  if (!command->hasSecondWord())
+  {
+    cout << "Drop what?" << endl;
+    return;
+  }
+
+  bool seenThing = false;
+  const char* item = command->getSecondWord();
+  if (!backpack.empty()) //functions similar to Game.useItem() but the methods called within are changed to only drop items. PLayers can still acces dropped items with Game.pickupItem()
+  {
+    for (vector<const Item*>::iterator it = backpack.begin(); it != backpack.end(); it++)
+    {
+      if (strcmp((*it)->getName(), item) == 0)
+      {
+	seenThing = true;
+      }
+      if (seenThing)
+      {
+	currentRoom->setItem(*it);
+	backpack.erase(it);
+	commandWords.removeCommandWord(item);
+	cout << "Dropped " << item << endl;
+	return;
+      }
+    }
+  }
+}
+
+void Game::getBackpack() //compiles player inventory into a useful string to then be displayed to the user
+{
+  cout << "Backpack:" << endl;
+  for (vector<const Item*>::iterator it = backpack.begin(); it != backpack.end(); it++)
+  {
+    cout << endl << (*it)->getName();
+  }
+  cout << endl;
+}
+
+Game::~Game() //KILLING EVERYTHING!!! To aviod memory leaks :)
+{
+  delete beach;
+  delete sandCastle;
+  delete jungleEntry;
+  delete jungle;
+  delete coconutRoom;
+  delete keyRoom;
+  delete purpGemRock;
+  delete hutRoom;
+  delete hut;
+  delete gemSlots;
+  delete cannonRoom;
+  delete cliff;
+  delete moreJungle;
+  delete deadWhale;
+  delete waterfall;
+
+  delete greenGem;
+  delete blueGem;
+  delete purpleGem;
+  delete pickaxe;
+  delete goldKey;
+  delete shovel;
+  delete coconut;
+  delete dryWood;
+  delete straw;
+  delete torch;
+}

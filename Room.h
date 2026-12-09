@@ -1,3 +1,8 @@
+/*Room Class - A location in the game. Stores a description, exits to neighboring rooms, and the items in it.
+Owns its text buffers (freed in the destructor). Does not own the items or neighboring
+rooms; Game deletes those. The string getters return pointers to internal buffers that
+are replaced on the next call, so use the result right away and never delete it.*/
+
 #ifndef ROOM_H
 #define ROOM_H
 
@@ -30,6 +35,6 @@ class Room
   char* itemsString;
   char* longDescription;
   vector<const Item*> items;
-  map<const char*, Room*> exits;
+  map<const char*, Room*> exits; //stores exits of this room and which room each exit leads to
 };
 #endif

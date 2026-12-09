@@ -1,17 +1,13 @@
 #include "Command_Words.h"
-#include <vector>
 #include <iostream>
 #include <cstring>
 
 using namespace std;
 
-vector<const char*> CommandWords::validCommands;
+vector<const char*> CommandWords::validCommands; //a constant vector that holds all valid command words
 
-CommandWords::CommandWords()
+CommandWords::CommandWords() //pushing back basic commands into the vector
 {
-  //map<const char*, function> myMap = {{"hi", function}}
-  //const char[5] myThing = "hi";
-  //char[5] myThing2 = "hi";
   if (validCommands.empty())
   {
     validCommands.push_back("go");
@@ -25,7 +21,7 @@ CommandWords::CommandWords()
   }
 }
 
-bool CommandWords::isCommand(const char* aString)
+bool CommandWords::isCommand(const char* aString) //Check whether a given String is a valid command word. Return true if it is, false if it isn't.
 {
   if (aString != NULL)
   {
@@ -40,7 +36,7 @@ bool CommandWords::isCommand(const char* aString)
   return false;
 }
 
-void CommandWords::showAll()
+void CommandWords::showAll() //Print all valid commands
 {
   cout << "Your command words are:" << endl;
   for (vector<const char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
@@ -49,17 +45,17 @@ void CommandWords::showAll()
   }
 }
 
-const vector<const char*>* CommandWords::getValidCommands()
+const vector<const char*>* CommandWords::getValidCommands() //returns a read-only version of the vector of command words for comparison purposes
 {
   return &validCommands;
 }
 
-void CommandWords::addCommandWord(const char* word)
+void CommandWords::addCommandWord(const char* word) //method to add a command word to the list. Useful in the case of picking up items.
 {
   validCommands.push_back(word);
 }
 
-void CommandWords::removeCommandWord(const char* word)
+void CommandWords::removeCommandWord(const char* word) //method to remove a word from the command words list. Useful in the case of using or dropping an item. A user can no longer get info on an item they don't have in their inventory
 {
   for (vector<const char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
   {
@@ -70,14 +66,3 @@ void CommandWords::removeCommandWord(const char* word)
     }
   }
 }
-
-/*
-
-CommandWords::~CommandWords()
-{
-  for (vector<char*>::iterator it = validCommands.begin(); it != validCommands.end(); it++)
-  {
-    delete (*it);
-  }
-}
-*/
